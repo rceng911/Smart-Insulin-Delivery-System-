@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smart-care-app
+    runtime: node
+    plan: free
+    buildCommand: cd app && npm ci && npm run build
+    startCommand: node assistant-server/server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: AI_PROVIDER
+        value: openai
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DEVICE_INGEST_KEY
+        sync: false
